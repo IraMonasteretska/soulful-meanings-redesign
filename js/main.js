@@ -1,45 +1,45 @@
 $(document).ready(function () {
     // Counter
-    const counters = document.querySelectorAll('.countup__num');
-    let animated = false;
+    // const counters = document.querySelectorAll('.countup__num');
+    // let animated = false;
 
-    const options = {
-        threshold: 0.5
-    };
+    // const options = {
+    //     threshold: 0.5
+    // };
 
-    const animateCount = (el, target) => {
-        let start = 0;
-        const duration = 2000;
-        const startTime = performance.now();
+    // const animateCount = (el, target) => {
+    //     let start = 0;
+    //     const duration = 2000;
+    //     const startTime = performance.now();
 
-        const step = (currentTime) => {
-            const progress = Math.min((currentTime - startTime) / duration, 1);
-            el.textContent = Math.floor(progress * target);
-            if (progress < 1) {
-                requestAnimationFrame(step);
-            } else {
-                el.textContent = target;
-            }
-        };
+    //     const step = (currentTime) => {
+    //         const progress = Math.min((currentTime - startTime) / duration, 1);
+    //         el.textContent = Math.floor(progress * target);
+    //         if (progress < 1) {
+    //             requestAnimationFrame(step);
+    //         } else {
+    //             el.textContent = target;
+    //         }
+    //     };
 
-        requestAnimationFrame(step);
-    };
+    //     requestAnimationFrame(step);
+    // };
 
-    const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting && !animated) {
-                counters.forEach(counter => {
-                    const target = parseInt(counter.textContent.replace(/[^\d]/g, ''), 10);
-                    animateCount(counter, target);
-                });
-                animated = true;
-                observer.disconnect(); // зупиняємо після першого разу
-            }
-        });
-    }, options);
+    // const observer = new IntersectionObserver((entries, observer) => {
+    //     entries.forEach(entry => {
+    //         if (entry.isIntersecting && !animated) {
+    //             counters.forEach(counter => {
+    //                 const target = parseInt(counter.textContent.replace(/[^\d]/g, ''), 10);
+    //                 animateCount(counter, target);
+    //             });
+    //             animated = true;
+    //             observer.disconnect(); // зупиняємо після першого разу
+    //         }
+    //     });
+    // }, options);
 
-    const trigger = document.querySelector('.countup');
-    if (trigger) observer.observe(trigger);
+    // const trigger = document.querySelector('.countup');
+    // if (trigger) observer.observe(trigger);
 
 
 
@@ -120,6 +120,21 @@ $(document).ready(function () {
         $(this).next('.servind-faqs__body').slideToggle();
     });
 
+    // -----------------------------------------------------------
   
+
+    $('.faq__header').click(function () {
+        var $this = $(this);
+        var $body = $this.next('.faq__body');
+
+        // Закрити всі інші тіла і зняти active з інших заголовків
+        $('.faq__body').not($body).stop(true, true).slideUp();
+        $('.faq__header').not($this).removeClass('active');
+
+        // Перемкнути поточний
+        $body.stop(true, true).slideToggle();
+        $this.toggleClass('active');
+    });
+
 
 })
